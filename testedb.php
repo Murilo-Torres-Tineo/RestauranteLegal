@@ -1,18 +1,19 @@
 <?php
 
 require __DIR__ . "/config/Database.php";
-require __DIR__ . "/models/prato.php";
-require __DIR__ . "/models/bebida.php";
-require __DIR__ . "/models/sobremesa.php";
+require_once __DIR__ . "/models/bebida.php";
+require_once __DIR__ . "/models/prato.php";
+require_once __DIR__ . "/models/sobremesa.php";
+require_once __DIR__ . "/models/marmita.php";
 
 use RestauranteLegal\Config\Database;
 use RestauranteLegal\Models\Prato;
 use RestauranteLegal\Models\Bebida;
 use RestauranteLegal\Models\Sobremesa;
+use RestauranteLegal\Models\Marmita;
 
 $meuBancoDeDados = new Database(); //criando objeto database
 $minhaConexao = $meuBancoDeDados->conectar(); //chamando metodo conectar do Database
-
 
 if (is_string($minhaConexao)) {
     echo $minhaConexao;
@@ -20,139 +21,103 @@ if (is_string($minhaConexao)) {
     // echo "Conectou...";
 }
 
-
-$meuPrato = new Prato(1, "Feijoada", "Deliciosa Feijoada", 46.99);
-
-// var_dump($meuPrato);
-
-echo $meuPrato->getPratoHTML() . "<br>";
-
-$minhabebida = new Bebida(1, "Água", 500, false, "Garrafinha de plástico que contém água mineral fresca", 5.00);
-echo $minhabebida->getBebidaHTML() . "<br>";
-
-$minhasobremesa = new Sobremesa(1, " Pudim de Leite Condensado", "Pudim tradicional com calda de caramelo", 12.00);
-echo $minhasobremesa->getSobremesaHTML() . "<br>";
-
-echo "<br> =====Segundo Prato===== <br>";
+// Criando os objetos
+echo "======= Primeiro Prato =======<br><br>";
 
 try {
-    $meusegundoprato = new Prato(2, "Lasanha", "Maravilhosa Lasanha à bolonhesa", 39.90);
-    echo $meusegundoprato->getPratoHTML() . "<br>";
-} catch (\Throwable $th) {
-    echo $th->getMessage() . "<br>";
+    $meuPrato = new Prato(1, "Feijoada", "Deliciosa Feijoada", 46.99);
+
+    echo $meuPrato->getPratoHTML();
+} catch (\Exception $th) {
+    echo $th->getMessage();
+}
+echo "<br><br>";
+echo "======= Primeira Sobremesa =======<br><br>";
+
+try {
+    $minhaSobremesa = new Sobremesa(1, "Bolos de Chocolate", "Delicioso Bolo de chocolate!", 20.00);
+    echo $minhaSobremesa->getSobremesaHTML();
+
+} catch (\Exception $th) {
+    echo $th->getMessage();
+}
+// Exibindo os objetos
+echo "<br><br>";
+
+echo "======= Primeira Bebida =======<br><br>";
+try {
+    $minhaBebida = new Bebida(1, "Sucozinho", 500, false, preco: 10.00);
+    echo $minhaBebida->getBebidaHTML();
+
+} catch (\Exception $th) {
+    echo $th->getMessage();
+}
+echo "<br><br>";
+// Testando Prato
+echo "======= Segundo Prato =======<br><br>";
+
+try {
+    $meuSegundoPrato = new Prato(2, "Lasanha", "Deliciosa Lasanha a Bolonhesa", 10);
+    echo $meuSegundoPrato->getPratoHTML();
+} catch (\Exception $th) {
+    echo $th->getMessage();
 }
 
-// Nome vazio
+echo "<br><br>";
+
+echo "======= Segunda Bebida =======<br><br>";
+// Testando Bebida
+
 try {
-    new Prato(3, "", "Prato especial", 35.00);
-} catch (Throwable $erro) {
-    echo "Erro Prato: " . $erro->getMessage() . "<br>";
+    $minhaSegundaBebida = new Bebida(2, "Refrigerante", 350, false, 7.50);
+    echo $minhaSegundaBebida->getBebidaHTML();
+
+} catch (\Exception $th) {
+    echo $th->getMessage();
 }
 
-// Nome muito curto
+echo "<br><br>";
+
+echo "======= Segunda Sobremensa =======<br><br>";
+
 try {
-    new Prato(4, "AB", "Prato especial", 35.00);
-} catch (Throwable $erro) {
-    echo "Erro Prato: " . $erro->getMessage() . "<br>";
+    $minhaSegundaSobremesa = new Sobremesa(2, "Brigadeiro", "Brigadeiro de chocolate", 10.00);
+
+
+    echo $minhaSegundaSobremesa->getSobremesaHTML();
+
+    // Aplicando desconto de 10%
+    $minhaSegundaSobremesa->aplicarDesconto(10);
+
+    echo "<br><br>Após o desconto:<br>";
+    echo $minhaSegundaSobremesa->getSobremesaHTML();
+
+} catch (\Exception $th) {
+    echo $th->getMessage();
 }
-
-// Preço inválido
-try {
-    new Prato(5, "Pizza", "Pizza de mussarela", 0);
-} catch (Throwable $erro) {
-    echo "Erro Prato: " . $erro->getMessage() . "<br>";
-}
-
-echo "<br>===== Testes de desconto =====<br>";
-
-$minhasobremesa->aplicarDesconto(10);
-echo "Desconto de 10%: " . $minhasobremesa->getPrecoFormatado() . "<br>";
-
-$minhasobremesa->aplicarDesconto(25);
-echo "Desconto de 25%: " . $minhasobremesa->getPrecoFormatado() . "<br>";
-
-$minhasobremesa->aplicarDesconto(50);
-echo "Desconto de 50%: " . $minhasobremesa->getPrecoFormatado() . "<br>";
-
-echo "<br>===== Testes de validação =====<br>";
+echo "<br><br>";
+echo "======= Primeira Marmita =======<br><br>";
 
 try {
-    $minhasegundabebida = new Bebida(2, "Coca-Cola", 350, false, "Refrigerante de cola", 7.00);
-    echo $minhasegundabebida->getBebidaHTML() . "<br>";
-} catch (\Throwable $th) {
-    echo $th->getMessage() . "<br>";
-}
 
-// Nome vazio
-try {
-    new Bebida(2, "", 500, false, "Água mineral", 5.00);
-} catch (Throwable $erro) {
-    echo "Erro Bebida: " . $erro->getMessage() . "<br>";
-}
+    $minhaMarmita = new Marmita(
+        1,
+        "Frango com arroz",
+        25.00,
+        "2026-11-25"
+    );
 
-// Nome com menos de 3 caracteres
-try {
-    new Bebida(3, "AB", 500, false, "Água mineral", 5.00);
-} catch (Throwable $erro) {
-    echo "Erro Bebida: " . $erro->getMessage() . "<br>";
-}
+    echo $minhaMarmita->getMarmitaHTML();
 
-// Volume inválido
-try {
-    new Bebida(4, "Suco", 150, false, "Suco natural", 5.00);
-} catch (Throwable $erro) {
-    echo "Erro Bebida: " . $erro->getMessage() . "<br>";
-}
+    // Aplicando desconto de 10%
+    $minhaMarmita->aplicarDesconto(10);
 
-// Alcoólico inválido
-try {
-    new Bebida(5, "Vinho", 750, "sim", "Vinho tinto", 30.00);
-} catch (Throwable $erro) {
-    echo "Erro Bebida: " . $erro->getMessage() . "<br>";
-}
+    echo "<br><br>Após o desconto:<br>";
 
-// Preço inválido
-try {
-    new Bebida(6, "Refrigerante", 350, false, "Refrigerante gelado", 0);
-} catch (Throwable $erro) {
-    echo "Erro Bebida: " . $erro->getMessage() . "<br>";
-}
+    echo $minhaMarmita->getMarmitaHTML();
 
-echo "<br>===== Sobremesas válidas =====<br>";
+} catch (\Exception $th) {
 
-// Sobremesa 1
-try {
-    $sobremesa1 = new Sobremesa(2, "Brigadeiro", "Doce tradicional de chocolate", 5.00);
-    echo $sobremesa1->getSobremesaHTML() . "<br>";
-} catch (Throwable $erro) {
-    echo $erro->getMessage() . "<br>";
-}
+    echo $th->getMessage();
 
-// Sobremesa 2
-try {
-    $sobremesa2 = new Sobremesa(3, "Pudim", "Pudim de leite condensado com caramelo", 12.00);
-    echo $sobremesa2->getSobremesaHTML() . "<br>";
-} catch (Throwable $erro) {
-    echo $erro->getMessage() . "<br>";
-}
-
-// Nome vazio
-try {
-    new Sobremesa(4, "", "Bolo de chocolate", 20.00);
-} catch (Throwable $erro) {
-    echo "Erro Sobremesa: " . $erro->getMessage() . "<br>";
-}
-
-// Nome com menos de 3 caracteres
-try {
-    new Sobremesa(5, "AB", "Doce de chocolate", 10.00);
-} catch (Throwable $erro) {
-    echo "Erro Sobremesa: " . $erro->getMessage() . "<br>";
-}
-
-// Preço negativo
-try {
-    new Sobremesa(6, "Torta", "Torta de morango", -15.00);
-} catch (Throwable $erro) {
-    echo "Erro Sobremesa: " . $erro->getMessage() . "<br>";
 }
