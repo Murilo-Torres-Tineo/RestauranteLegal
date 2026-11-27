@@ -11,7 +11,6 @@ class Prato
     private string $nomePrato;
     private string $descricao;
     private float $preco;
-    private string $tabela = "pratos";
 
     //Construtor
     public function __construct(
@@ -71,7 +70,7 @@ class Prato
     }
     public function getPrecoFormatado(): string
     {
-        return "R$" . number_format($this->preco, 2);
+        return "R$ " . number_format($this->preco, 2, ',', '.');
     }
 
     public function setPreco(float $pPreco): void
